@@ -1,96 +1,103 @@
-// 1
-// Сделайте функцию для обчисления площади прямоугольника, функция принимает 2 арг. Ширина и длина 
-
-function calculateRectangleArea(length: number,width: number): string {
-    return `Площадь - ${length*width} см2`
+const user: { name: string,email: string, password: string} = {
+    name: 'John',
+    email: 'john@Gmail.com',
+    password: 'qwerty123'
 }
 
-// console.log(calculateRectangleArea(10,5));
+// console.log(user);
 
-// 2
-// Сделайте функция для создания обьекта пользователя с указаным именем, возрастом и ролью
-
-enum Role {
-    Admin = 'Админ B)'
-    User = 'Пользоватлеь =P'
-    Guest = 'Гость o0o'
+type Product = {
+    name: string,
+    price: number,
+    quantity: number
 }
+
+const products: Array<Product> = [
+    {name: 'Футболка',price: 24,quantity: 12},
+    {name: 'Шорты',price: 14,quantity: 32},
+    {name: 'Носки',price: 9,quantity: 15},
+]
+
+// console.log(products);
+
+
+// Сделать контактную книгу с возможностью групировкой контактов
+// Котакт имеет имя и может иметь телефон и email
+// Группа контактов - колекция контактов, обьедененые по определённым критериям (Друзья, работа, семья)
+
+type Contact = {
+    name: string;
+    phone?: string;
+    email?: string;
+}
+
+type ContactGroup = {
+    name: string;
+    contacts: Array<Contact>
+}
+
+const contacts: Array<Contact> = [
+    {name: 'John',phone: '123456123',email: 'ewqewq@gmail'},
+    {name: 'Jane',email: 'jane@gmail'},
+    {name: 'Mike',phone: '3214655434'}
+]
+
+// Функция для содания нового контакта
+function createContact(name: string,phone?: string, email?: string): Contact {
+    return {name,phone,email}
+}
+
+const newContact = createContact('Alex','4757578398389','alex@gmail.com')
+
+// console.log();
+
+// Колекция груп контактов
+const contactsGroup: Array<ContactGroup> = [
+    {name: 'Friends',contacts: [contacts[0]]},
+    {name: 'Famaly',contacts: [contacts[2]]},
+]
+
+
+// Функция котора добовляет контакт к группе
+function addToGroup(contact: Contact,groupName: string) {
+    const group = contactsGroup.find(group=>group.name === groupName)
+    if(group){
+        group.contacts.push(contact)
+    } else {
+        console.log('Group not foudn', groupName);
+    }
+}
+
+addToGroup(newContact,'Friends')
+addToGroup(contacts[1],'Famaly')
+
+// console.log(contactsGroup);
+
+
+// Сетевой запрос 
 
 type User = {
-    name: string
-    age: number
-    role: Role
+    name: {
+        first: string;
+        last: string
+    };
+    email: string;
 }
 
-function createUser(name: string,age:number, role: Role = Role.Guest): User {
-    return {
-        name,age,role
+async function fetchUsers(): Promise<User[]> {
+    try {
+        const data: {results: User[]} = await (await fetch('https://randomuser.me/api/?results=100')).json()
+
+        return data.results
+        
+    } catch (error) {
+        console.log(error);
+        return []
     }
 }
 
-// console.log(createUser('Alex',32,Role.Admin));
-// console.log(createUser('Ukinda',22,Role.User));
-// console.log(createUser('Onis',41));
+fetchUsers()
+.then((users: User[])=>{
+    console.log(users);
+})
 
-
-//3 
-
-// Сделайте функция для проверки пароля на валидацию
-// Первый арг. - пароль
-// Опционально, второй арг. мин длина пароля
-
-function validatePassword(password: string,minLength?:number): boolean {
-    if(minLength === undefined){
-        minLength = 6
-    }
-    return password.length>=minLength
-}
-
-// console.log(validatePassword('12342'));
-
-
-// 4
-// Напишите функци котора принимет довтльну количество чисель и находит их среднее арефметическое 
-// используйте rest оператор
-
-function calculateAvarate(...numbers: Array<number>): number {
-    if(numbers.length === 0){
-        console.log('Список пустой');
-        return 0
-    }
-    
-    return numbers.reduce((accumulator,currantValue)=>accumulator + currantValue / numbers.length,0)
-}
-
-console.log(calculateAvarate(5,10,15,20));
-
-
-
-// Задача на практику
-
-/* 
-Сделайте програму для обчисление цены заказа в инете
-
-
-*/
-
-
-type Tovar = {
-    name: string,
-    price: number
-}
-
-function totalAmount(...tovars: Array<Tovar>) {
-    if(tovars.length === 0){
-        return 'Товаров нема =('
-    }
-    let tovari: Array<string> = []
-    let am: number = 0
-    for(let i = 0;i<tovars.length;i++){
-        am += tovars[i].price
-        tovari.push(tovars[i].name)
-    }
-    return `Товары: ${tovari.join()}  Сумма: ${am}$`
-}
-
-console.log(totalAmount({name: 'Помидор',price: 24},{name: 'Огурец',price: 19}));
