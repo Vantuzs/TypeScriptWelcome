@@ -1,61 +1,57 @@
-//1
-const numbers = [4, 5, 2, 6, 1, 2, 3, 8];
-let maxNumber = numbers[0];
-for (let i = 0; i < numbers.length; i++) {
-    if (numbers[i] > maxNumber) {
-        maxNumber = numbers[i];
+// 1
+// Сделайте функцию для обчисления площади прямоугольника, функция принимает 2 арг. Ширина и длина 
+function calculateRectangleArea(length, width) {
+    return `Площадь - ${length * width} см2`;
+}
+// console.log(calculateRectangleArea(10,5));
+// 2
+// Сделайте функция для создания обьекта пользователя с указаным именем, возрастом и ролью
+var Role;
+(function (Role) {
+    Role["Admin"] = "\u0410\u0434\u043C\u0438\u043D B)";
+    Role["User"] = "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u043B\u0435\u044C =P";
+    Role["Guest"] = "\u0413\u043E\u0441\u0442\u044C o0o";
+})(Role || (Role = {}));
+function createUser(name, age, role = Role.Guest) {
+    return {
+        name, age, role
+    };
+}
+// console.log(createUser('Alex',32,Role.Admin));
+// console.log(createUser('Ukinda',22,Role.User));
+// console.log(createUser('Onis',41));
+//3 
+// Сделайте функция для проверки пароля на валидацию
+// Первый арг. - пароль
+// Опционально, второй арг. мин длина пароля
+function validatePassword(password, minLength) {
+    if (minLength === undefined) {
+        minLength = 6;
     }
+    return password.length >= minLength;
 }
-// console.log('Max element array', maxNumber);
-//2
-const numbers2 = [10, 20, 30, 40, 50];
-let sum = 0;
-for (let num of numbers2) {
-    sum += num;
-}
-const avg = sum / numbers2.length;
-// console.log(avg);
-//3
-const numbers3 = [10, -20, -40, 30, 50];
-let firstNegative;
-for (let num of numbers3) {
-    if (num < 0) {
-        firstNegative = num;
-        break;
+// console.log(validatePassword('12342'));
+// 4
+// Напишите функци котора принимет довтльну количество чисель и находит их среднее арефметическое 
+// используйте rest оператор
+function calculateAvarate(...numbers) {
+    if (numbers.length === 0) {
+        console.log('Список пустой');
+        return 0;
     }
+    return numbers.reduce((accumulator, currantValue) => accumulator + currantValue / numbers.length, 0);
 }
-const item = { name: 'Футболка', price: 20 };
-const discount = 10;
-const discountAmount = (discount / 100) * item.price;
-const totalCost = item.price - discountAmount;
-const John = { name: 'John', hourlyRate: 10 };
-const JohnAmount = John.hourlyRate * 40;
-const invoice = { name: "John", amount: JohnAmount };
-const books = [
-    { title: 'Грокаем алгоритмы', author: 'Фдитья Бхргва', price: 25 },
-    { title: 'Язык програмирование С++', author: 'Бьерн СТрауструп', price: 20 },
-    { title: 'Постороний', author: 'Альберт Абю', price: 10 }
-];
-for (let book of books) {
-    console.log(`Книга: ${book.title} Автор: ${book.author} Цена: ${book.price}$`);
-}
-const studetns = [
-    { firstName: 'Tolick', course: 1, average: 68 },
-    { firstName: 'Masha', course: 2, average: 78 },
-    { firstName: 'Vlad', course: 3, average: 90 },
-    { firstName: 'Ilya', course: 1, average: 87.5 },
-    { firstName: 'Alexandra', course: 2, average: 89.3 },
-    { firstName: 'Liza', course: 3, average: 97.123456 }
-];
-let avgStudetns = 0;
-let topStudent;
-let avarage = 0;
-for (let student of studetns) {
-    avgStudetns += student.average / studetns.length;
-    if (avarage < student.average) {
-        avarage = student.average;
-        topStudent = student;
+console.log(calculateAvarate(5, 10, 15, 20));
+function totalAmount(...tovars) {
+    if (tovars.length === 0) {
+        return 'Товаров нема =(';
     }
+    let tovari = [];
+    let am = 0;
+    for (let i = 0; i < tovars.length; i++) {
+        am += tovars[i].price;
+        tovari.push(tovars[i].name);
+    }
+    return `Товары: ${tovari.join()}  Сумма: ${am}$`;
 }
-console.log(avgStudetns);
-topStudent && console.log(`Лучший студент - Имя: ${topStudent.firstName} Курс:${topStudent.course} Балл: ${topStudent.average}`);
+console.log(totalAmount({ name: 'Помидор', price: 24 }, { name: 'Огурец', price: 19 }));
