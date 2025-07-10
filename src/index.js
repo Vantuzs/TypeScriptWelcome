@@ -1,30 +1,41 @@
-const firstName = 'Gulis';
-const lastName = 'Ivanov';
-const pi = 3.14;
-console.log(`${firstName} ${lastName}`);
-for (let i = 0; i <= 10; i++) {
-    if (i % 2 === 0) {
-        console.log(i);
+//1
+const numbers = [4, 5, 2, 6, 1, 2, 3, 8];
+let maxNumber = numbers[0];
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > maxNumber) {
+        maxNumber = numbers[i];
     }
 }
-console.log(this);
-// Факториал числа !321
-const form = document.querySelector('#fac');
-const stepsList = document.querySelector('#fac-steps');
-form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    // чистим список 
-    stepsList.textContent = '';
-    // Получить введеное число
-    const { value } = document.querySelector('#number');
-    const number = Number(value);
-    console.log(number);
-    // Обчислить факториал и добавление каждой итерации к списку
-    let factorial = 1;
-    for (let i = 1; i <= number; i++) {
-        factorial *= i;
-        const li = document.createElement('li');
-        li.textContent = `${factorial}`;
-        stepsList.appendChild(li);
+// console.log('Max element array', maxNumber);
+//2
+const numbers2 = [10, 20, 30, 40, 50];
+let sum = 0;
+for (let num of numbers2) {
+    sum += num;
+}
+const avg = sum / numbers2.length;
+// console.log(avg);
+//3
+const numbers3 = [10, -20, -40, 30, 50];
+let firstNegative;
+for (let num of numbers3) {
+    if (num < 0) {
+        firstNegative = num;
+        break;
     }
-});
+}
+const item = { name: 'Футболка', price: 20 };
+const discount = 10;
+const discountAmount = (discount / 100) * item.price;
+const totalCost = item.price - discountAmount;
+const John = { name: 'John', hourlyRate: 10 };
+const JohnAmount = John.hourlyRate * 40;
+const invoice = { name: "John", amount: JohnAmount };
+const books = [
+    { title: 'Грокаем алгоритмы', author: 'Фдитья Бхргва', price: 25 },
+    { title: 'Язык програмирование С++', author: 'Бьерн СТрауструп', price: 20 },
+    { title: 'Постороний', author: 'Альберт Абю', price: 10 }
+];
+for (let book of books) {
+    console.log(`Книга: ${book.title} Автор: ${book.author} Цена: ${book.price}$`);
+}
