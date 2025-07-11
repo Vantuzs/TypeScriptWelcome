@@ -1,50 +1,53 @@
 /*
 
-Магазин елемктроники
+Задача: Библиотека
 
-Сделайте абстрактный класс Product
+Сделайте обстракнтый класс Item
 Поля:
-- название товара
-- цена товара
-- количество на складе
+- название
+- кол. страниц
+- кол. на складе
 
-Нужны геттеры/сеттеры для этих полей
+Сделайте 2 наслед. класов: Book, Magazine
 
-Laptop
-- размер екрана
+Добавте в клас Book, доп поле - автор книги
+В класс Магазин добавьте поле - видатництво
 
-Smartphone
-- роздельная способность
-
-Каждый с подкласов должен иметь метод getProductsDefails(), который возвращает рядок с инфой. про товар
+Каждый с подклаосв должен иметь медот getItemDetails() который вовращает рядок с инфой про Item
 
 */
-class Product {
-    constructor(name, price, quantity) {
+class Item {
+    constructor(name, pages, countStorage) {
         this.name = name;
-        this.price = price;
-        this.quantity = quantity;
+        this.pages = pages;
+        this.countStorage = countStorage;
     }
 }
-class Laptop extends Product {
-    constructor(name, price, quantity, resolution) {
-        super(name, price, quantity);
-        this.resolution = resolution;
+class Book extends Item {
+    constructor(name, pages, countStorage, author) {
+        super(name, pages, countStorage);
+        this.name = name;
+        this.pages = pages;
+        this.countStorage = countStorage;
+        this.author = author;
     }
-    getProductDelails() {
-        return `Laptop: ${this.name}, Price: ${this.price}, Screen size: ${this.resolution}`;
-    }
-}
-class Smartphone extends Product {
-    constructor(name, price, quantity, screenSize) {
-        super(name, price, quantity);
-        this.screenSize = screenSize;
-    }
-    getProductDelails() {
-        return `Smartphone: ${this.name}, Price: ${this.price}, Resolution: ${this.screenSize}`;
+    getItemDetails() {
+        return `Name: ${this.name} pages ${this.pages} countStorage ${this.countStorage} author ${this.author}`;
     }
 }
-const laptop = new Laptop('Dell XPS 15', 1500, 14, '2532x1200');
-const spartphone = new Smartphone('iPhone 12', 990, 20, 15.6);
-console.log(laptop.getProductDelails());
-console.log(spartphone.getProductDelails());
+class Magazine extends Item {
+    constructor(name, pages, countStorage, publisher) {
+        super(name, pages, countStorage);
+        this.name = name;
+        this.pages = pages;
+        this.countStorage = countStorage;
+        this.publisher = publisher;
+    }
+    getItemDetails() {
+        return `Name: ${this.name} pages ${this.pages} countStorage ${this.countStorage} publisher ${this.publisher}`;
+    }
+}
+const book = new Book('451 Faringate', 100, 20, 'Author');
+const magazine = new Magazine('Book and Took', 15, 12, 'Kolitoro');
+console.log(book.getItemDetails());
+console.log(magazine.getItemDetails());
