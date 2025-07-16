@@ -1,58 +1,62 @@
-/* 
-
-Задача: Библиотека
-
-Сделайте обстракнтый класс Item
-Поля:
-- название
-- кол. страниц
-- кол. на складе
-
-Сделайте 2 наслед. класов: Book, Magazine
-
-Добавте в клас Book, доп поле - автор книги
-В класс Магазин добавьте поле - видатництво
-
-Каждый с подклаосв должен иметь медот getItemDetails() который вовращает рядок с инфой про Item
-
-*/
-
-
-abstract class Item {
-    constructor(
-        public name: string,
-        public pages: number,
-        public countStorage: number
-    ){}
-
-    abstract getItemDetails(): string
+interface User {
+    id: number
+    name: string
+    email: string
+    age?: number
 }
 
-class Book extends Item{
-    constructor(public name:string,public pages:number,public countStorage:number,public author: string){
-        super(name,pages,countStorage)
-    }
-
-    getItemDetails(): string {
-        return `Name: ${this.name} pages ${this.pages} countStorage ${this.countStorage} author ${this.author}`
-    }
-
+const user1: User = {
+    id: 1,
+    name: 'John',
+    email: 'john@gmail.com'
 }
 
+// console.log(user1);
 
-class Magazine extends Item{
-    constructor(public name:string,public pages:number,public countStorage:number,public publisher: string){
-        super(name,pages,countStorage)
-    }
 
-    getItemDetails(): string {
-        return `Name: ${this.name} pages ${this.pages} countStorage ${this.countStorage} publisher ${this.publisher}`
-    }
-
+interface Animal {
+    nickname: string
+    age: number
 }
 
-const book = new Book('451 Faringate', 100,20,'Author')
-const magazine = new Magazine('Book and Took', 15,12,'Kolitoro')
+interface Dog extends Animal {
+    breed: string;
+}
 
-console.log(book.getItemDetails());
-console.log(magazine.getItemDetails());
+const dog1: Dog = {
+    nickname: 'Tuzik',
+    age: 12,
+    breed: 'Labrador'
+}
+
+// console.log(dog1);
+
+
+
+interface Printable {
+    print(): void;
+}
+
+interface Loggable {
+    log(): void
+}
+
+class Post implements Printable,Loggable {
+    content: string
+
+    constructor(content: string){
+        this.content = content;
+    }
+
+    print(): void {
+        console.log(this.content);
+    }
+
+    log(): void {
+        console.log('loggogog');
+    }
+}
+
+const post = new Post('Hello wordl')
+
+console.log(post.log());
