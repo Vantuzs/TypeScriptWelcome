@@ -1,62 +1,41 @@
-interface User {
-    id: number
-    name: string
-    email: string
-    age?: number
+function printValue<T>(num: T): void {
+    console.log(`Value ${num}`);
 }
 
-const user1: User = {
-    id: 1,
-    name: 'John',
-    email: 'john@gmail.com'
+const printValueArrow = <T>(value: T): void {
+    console.log(`val ${value}`);
 }
 
-// console.log(user1);
+// printValue<number>(10)
+// printValue<string>('Hello')
+// printValueArrow(10)
 
-
-interface Animal {
-    nickname: string
-    age: number
+function proccesValue<T extends number | string>(val: T): void {
+    if(typeof val === 'number') {
+        console.log(`Value is a number ${val.toFixed(2)}`);
+    } else if(typeof val === 'string'){
+        console.log(`Value is a string: ${val.toUpperCase()}`);
+    }
 }
-
-interface Dog extends Animal {
-    breed: string;
-}
-
-const dog1: Dog = {
-    nickname: 'Tuzik',
-    age: 12,
-    breed: 'Labrador'
-}
-
-// console.log(dog1);
+// proccesValue('')
 
 
+class Box<T> {
+    value: T;
 
-interface Printable {
-    print(): void;
-}
-
-interface Loggable {
-    log(): void
-}
-
-class Post implements Printable,Loggable {
-    content: string
-
-    constructor(content: string){
-        this.content = content;
+    constructor(value: T){
+        this.value = value
     }
 
-    print(): void {
-        console.log(this.content);
-    }
-
-    log(): void {
-        console.log('loggogog');
+    getValue(): T{
+        return this.value
     }
 }
 
-const post = new Post('Hello wordl')
+const box1 = new Box<number>(12)
 
-console.log(post.log());
+console.log(box1.getValue());
+
+const box2 = new Box<string>('box')
+
+console.log(box2.getValue());
