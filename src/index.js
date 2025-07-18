@@ -1,30 +1,66 @@
-function printValue(num) {
-    console.log(`Value ${num}`);
+class Server {
 }
-const printValueArrow = (value) => {
-    console.log(`val ${value}`);
-};
-// printValue<number>(10)
-// printValue<string>('Hello')
-// printValueArrow(10)
-function proccesValue(val) {
-    if (typeof val === 'number') {
-        console.log(`Value is a number ${val.toFixed(2)}`);
+class HTTPServer extends Server {
+    start() {
+        console.log('HTTP server started');
     }
-    else if (typeof val === 'string') {
-        console.log(`Value is a string: ${val.toUpperCase()}`);
+    stop() {
+        console.log('HTTP server stoped');
     }
 }
-// proccesValue('')
-class Box {
-    constructor(value) {
-        this.value = value;
+class WebSocketServer extends Server {
+    start() {
+        console.log('WebSocketServer started');
     }
-    getValue() {
-        return this.value;
+    stop() {
+        console.log('WebSocketServer stoped');
     }
 }
-const box1 = new Box(12);
-console.log(box1.getValue());
-const box2 = new Box('box');
-console.log(box2.getValue());
+const server1 = new HTTPServer();
+const server2 = new HTTPServer();
+const webServer1 = new WebSocketServer();
+const webServer2 = new WebSocketServer();
+// для рестарта
+function addRestart(targetClass) {
+    targetClass.restart = function () {
+        console.log(`Restarting ${this.constructor.name}...`);
+        this.stop();
+        this.start();
+    };
+}
+// Декоратор для логування
+function addLogingStart(targetClass) {
+    const originalStart = targetClass.start.bind(targetClass);
+    const originalStop = targetClass.stop.bind(targetClass);
+    targetClass.start = function () {
+        console.log(`[${new Date().toLocaleString()}] Starting ${this.constructor.name}....`);
+        originalStart();
+    };
+    targetClass.start = function () {
+        console.log(`[${new Date().toLocaleString()}] Stopping ${this.constructor.name}....`);
+        originalStop();
+    };
+}
+// Декоратор для проверки доступа
+function addCheckAccessToStop(targetClass) {
+    const originalStop = targetClass.stop.bind(targetClass);
+    targetClass.stop = function () {
+        console.log(`Checking access for ${this.constructor.name}`);
+        originalStop();
+    };
+}
+// тесты
+addRestart(server1);
+addRestart(webServer1);
+addLogingStart(server1);
+addLogingStart(webServer1);
+addCheckAccessToStop(server1);
+addCheckAccessToStop(webServer1);
+// console.log(server2);
+// console.log(webServer2);
+console.log(server1);
+server1.start();
+server1.restart();
+console.log(webServer1);
+webServer1.start();
+webServer1.restart();
