@@ -1,66 +1,101 @@
-class Server {
-}
-class HTTPServer extends Server {
-    start() {
-        console.log('HTTP server started');
+// tsc --watch ./src/index,ts -t ES6 --expiremetalDecorators
+var __runInitializers = (this && this.__runInitializers) || function (thisArg, initializers, value) {
+    var useValue = arguments.length > 2;
+    for (var i = 0; i < initializers.length; i++) {
+        value = useValue ? initializers[i].call(thisArg, value) : initializers[i].call(thisArg);
     }
-    stop() {
-        console.log('HTTP server stoped');
+    return useValue ? value : void 0;
+};
+var __esDecorate = (this && this.__esDecorate) || function (ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers) {
+    function accept(f) { if (f !== void 0 && typeof f !== "function") throw new TypeError("Function expected"); return f; }
+    var kind = contextIn.kind, key = kind === "getter" ? "get" : kind === "setter" ? "set" : "value";
+    var target = !descriptorIn && ctor ? contextIn["static"] ? ctor : ctor.prototype : null;
+    var descriptor = descriptorIn || (target ? Object.getOwnPropertyDescriptor(target, contextIn.name) : {});
+    var _, done = false;
+    for (var i = decorators.length - 1; i >= 0; i--) {
+        var context = {};
+        for (var p in contextIn) context[p] = p === "access" ? {} : contextIn[p];
+        for (var p in contextIn.access) context.access[p] = contextIn.access[p];
+        context.addInitializer = function (f) { if (done) throw new TypeError("Cannot add initializers after decoration has completed"); extraInitializers.push(accept(f || null)); };
+        var result = (0, decorators[i])(kind === "accessor" ? { get: descriptor.get, set: descriptor.set } : descriptor[key], context);
+        if (kind === "accessor") {
+            if (result === void 0) continue;
+            if (result === null || typeof result !== "object") throw new TypeError("Object expected");
+            if (_ = accept(result.get)) descriptor.get = _;
+            if (_ = accept(result.set)) descriptor.set = _;
+            if (_ = accept(result.init)) initializers.unshift(_);
+        }
+        else if (_ = accept(result)) {
+            if (kind === "field") initializers.unshift(_);
+            else descriptor[key] = _;
+        }
     }
+    if (target) Object.defineProperty(target, contextIn.name, descriptor);
+    done = true;
+};
+var __setFunctionName = (this && this.__setFunctionName) || function (f, name, prefix) {
+    if (typeof name === "symbol") name = name.description ? "[".concat(name.description, "]") : "";
+    return Object.defineProperty(f, "name", { configurable: true, value: prefix ? "".concat(prefix, " ", name) : name });
+};
+// Декоратор класа
+function classDecorator(constructor) {
+    // console.log('Class decorator called');
 }
-class WebSocketServer extends Server {
-    start() {
-        console.log('WebSocketServer started');
-    }
-    stop() {
-        console.log('WebSocketServer stoped');
-    }
+// Декоратор властивости класу
+function propertyDecorator(target, propertyKey) {
+    console.group('PropertyDecorator');
+    console.log(propertyKey);
+    console.dir(target);
+    console.groupEnd();
 }
-const server1 = new HTTPServer();
-const server2 = new HTTPServer();
-const webServer1 = new WebSocketServer();
-const webServer2 = new WebSocketServer();
-// для рестарта
-function addRestart(targetClass) {
-    targetClass.restart = function () {
-        console.log(`Restarting ${this.constructor.name}...`);
-        this.stop();
-        this.start();
+// Декоратор метода
+function methhodDecorator(target, propertyKey, descriptor) {
+    // Сохраняем ориг метод
+    const originalMethod = target;
+    // СОздаем новый метод который заменяет ориг
+    return (target = function (...args) {
+        console.log(`Callning with args: ${args}`);
+        return originalMethod.apply(this, args);
+    });
+}
+let User = (() => {
+    let _classDecorators = [classDecorator];
+    let _classDescriptor;
+    let _classExtraInitializers = [];
+    let _classThis;
+    let _instanceExtraInitializers = [];
+    let _greet_decorators;
+    var User = _classThis = class {
+        constructor(nickname) {
+            // @propertyDecorator
+            this._nickname = __runInitializers(this, _instanceExtraInitializers);
+            this._nickname = nickname;
+            // console.log('constructor called');
+        }
+        get nickname() {
+            return this._nickname;
+        }
+        set nickname(value) {
+            this._nickname = value;
+        }
+        greet(greeting) {
+            return `${greeting}, ${this.nickname}!`;
+        }
     };
-}
-// Декоратор для логування
-function addLogingStart(targetClass) {
-    const originalStart = targetClass.start.bind(targetClass);
-    const originalStop = targetClass.stop.bind(targetClass);
-    targetClass.start = function () {
-        console.log(`[${new Date().toLocaleString()}] Starting ${this.constructor.name}....`);
-        originalStart();
-    };
-    targetClass.start = function () {
-        console.log(`[${new Date().toLocaleString()}] Stopping ${this.constructor.name}....`);
-        originalStop();
-    };
-}
-// Декоратор для проверки доступа
-function addCheckAccessToStop(targetClass) {
-    const originalStop = targetClass.stop.bind(targetClass);
-    targetClass.stop = function () {
-        console.log(`Checking access for ${this.constructor.name}`);
-        originalStop();
-    };
-}
-// тесты
-addRestart(server1);
-addRestart(webServer1);
-addLogingStart(server1);
-addLogingStart(webServer1);
-addCheckAccessToStop(server1);
-addCheckAccessToStop(webServer1);
-// console.log(server2);
-// console.log(webServer2);
-console.log(server1);
-server1.start();
-server1.restart();
-console.log(webServer1);
-webServer1.start();
-webServer1.restart();
+    __setFunctionName(_classThis, "User");
+    (() => {
+        const _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(null) : void 0;
+        _greet_decorators = [methhodDecorator];
+        __esDecorate(_classThis, null, _greet_decorators, { kind: "method", name: "greet", static: false, private: false, access: { has: obj => "greet" in obj, get: obj => obj.greet }, metadata: _metadata }, null, _instanceExtraInitializers);
+        __esDecorate(null, _classDescriptor = { value: _classThis }, _classDecorators, { kind: "class", name: _classThis.name, metadata: _metadata }, null, _classExtraInitializers);
+        User = _classThis = _classDescriptor.value;
+        if (_metadata) Object.defineProperty(_classThis, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
+        __runInitializers(_classThis, _classExtraInitializers);
+    })();
+    return User = _classThis;
+})();
+const user1 = new User('Oleg');
+// console.log(user1);
+console.log(user1.greet('Hellllllloooooooooo'));
+// console.log(user1.nickname); // getter
+// console.log(user1.nickname = 'Bruno'); //setter

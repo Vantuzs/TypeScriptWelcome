@@ -1,85 +1,56 @@
-abstract class Server {
-    abstract start(): void;
-    abstract stop():void
+// tsc --watch ./src/index,ts -t ES6 --expiremetalDecorators
+
+// Декоратор класа
+function classDecorator(constructor: Function){
+    // console.log('Class decorator called');
 }
 
-class HTTPServer extends Server {
-    start(): void {
-        console.log('HTTP server started');
-    }
-    stop(): void {
-        console.log('HTTP server stoped');
-    }
+// Декоратор властивости класу
+function propertyDecorator(target: any, propertyKey: string){
+    console.group('PropertyDecorator');
+    console.log(propertyKey);
+    console.dir(target);
+    console.groupEnd()
 }
 
-class WebSocketServer extends Server {
-    start(): void {
-        console.log('WebSocketServer started');
-    }
-
-    stop(): void {
-        console.log('WebSocketServer stoped');
-    }
-}
-
-const server1 = new HTTPServer()
-const server2 = new HTTPServer()
-const webServer1 = new WebSocketServer()
-const webServer2 = new WebSocketServer()
-
-// для рестарта
-function addRestart(targetClass: Server): void{
-(targetClass as any).restart = function (){
-    console.log(`Restarting ${this.constructor.name}...`);
-    this.stop()
-    this.start()
-}
+// Декоратор метода
+function methhodDecorator(target: any,propertyKey: string,descriptor: PropertyDescriptor):any{
+    // Сохраняем ориг метод
+    const originalMethod = target
+    // СОздаем новый метод который заменяет ориг
+    return (target = function(...args: any[]){
+        console.log(`Callning with args: ${args}`);
+        return originalMethod.apply(this,args);
+    })
 }
 
 
-// Декоратор для логування
-function addLogingStart(targetClass: Server):void {
-    const originalStart = targetClass.start.bind(targetClass)
-    const originalStop = targetClass.stop.bind(targetClass)
+@classDecorator
+class User {
+    // @propertyDecorator
+    private _nickname: string
 
-    targetClass.start = function(){
-        console.log(`[${new Date().toLocaleString()}] Starting ${this.constructor.name}....`);
-        originalStart()
+    constructor(nickname:string){
+        this._nickname = nickname
+        // console.log('constructor called');
     }
 
-    targetClass.start = function(){
-        console.log(`[${new Date().toLocaleString()}] Stopping ${this.constructor.name}....`);
-        originalStop()
+    get nickname():string {
+        return this._nickname
     }
-}
 
-// Декоратор для проверки доступа
-function addCheckAccessToStop(targetClass: Server): void{
-    const originalStop = targetClass.stop.bind(targetClass)
-
-    targetClass.stop = function () {
-        console.log(`Checking access for ${this.constructor.name}`);
-        originalStop()
+    set nickname(value:string){
+        this._nickname = value
+    }
+    @methhodDecorator
+    greet(greeting: string):string {
+        return `${greeting}, ${this.nickname}!`
     }
 }
 
-// тесты
+const user1 = new User('Oleg')
 
-addRestart(server1)
-addRestart(webServer1)
-addLogingStart(server1)
-addLogingStart(webServer1)
-addCheckAccessToStop(server1)
-addCheckAccessToStop(webServer1)
-
-
-// console.log(server2);
-// console.log(webServer2);
-
-console.log(server1);
-server1.start();
-(server1 as any).restart()
-
-console.log(webServer1);
-webServer1.start();
-(webServer1 as any).restart()
+// console.log(user1);
+console.log(user1.greet('Hellllllloooooooooo'));
+// console.log(user1.nickname); // getter
+// console.log(user1.nickname = 'Bruno'); //setter
